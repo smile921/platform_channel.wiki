@@ -34,3 +34,9 @@
        }
 
 ```
+
+* SPA 应用的配置要点
+
+```conf
+try_files $uri $uri/ /index.html ;
+```
