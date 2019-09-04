@@ -21,10 +21,11 @@ public  class ReentrantLock implements Lock, java.io.Serializable {
      */
     abstract static class Sync extends AbstractQueuedSynchronizer
 ```
-  -.  ReentrantLock 首先会初始化 state 为 0 
-  -.  A 线程 lock（） 时，会调用 tryAcquire() 独占该锁 此时 state + 1
-  -.  其它线程再 tryAcquire() 会失败，直到 A线程unlock 到 state = 0 为止
-  -.  A线程多次获取此锁 state 会累加，当然释放需要多次才行
+
+     1.  ReentrantLock 首先会初始化 state 为 0 
+     2.  A 线程 lock（） 时，会调用 tryAcquire() 独占该锁 此时 state + 1
+     3.  其它线程再 tryAcquire() 会失败，直到 A线程unlock 到 state = 0 为止
+     4.  A线程多次获取此锁 state 会累加，当然释放需要多次才行
 
 * CountDownLatch 
 
